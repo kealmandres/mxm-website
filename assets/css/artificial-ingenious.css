@@ -204,6 +204,69 @@ body.detail-page.artificial-ingenious {
     margin-left: 0;
 }
 
+/* Copy v2: hero headline and subline */
+.artificial-ingenious .room-info-section .room-headline,
+.artificial-ingenious .room-info-section .room-subline {
+    text-align: left;
+    max-width: none;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 1px 3px rgba(0,0,0,1);
+}
+.artificial-ingenious .room-info-section .room-headline {
+    font-family: var(--ai-futuristic-font);
+    font-size: 2rem;
+    letter-spacing: 1px;
+    margin-top: 2rem;
+    margin-bottom: 0.15rem;
+}
+.artificial-ingenious .room-info-section .room-subline {
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+/* Copy v2: package lead line */
+.artificial-ingenious p.offering-lead {
+    font-family: var(--ai-futuristic-font);
+    font-size: 1.3rem;
+    text-align: left;
+    margin: 0 0 0.5rem 0;
+}
+
+/* Copy v2: every package includes strip */
+.artificial-ingenious .includes-strip {
+    background: var(--ai-glass-bg);
+    border: 1px solid var(--ai-glass-border);
+    border-radius: var(--ai-card-border-radius);
+    padding: 25px;
+    margin-top: 2rem;
+}
+.artificial-ingenious .includes-title {
+    font-family: var(--ai-futuristic-font);
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.artificial-ingenious .includes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.artificial-ingenious .includes-list li {
+    font-family: var(--ai-mono-font);
+    color: var(--ai-text-secondary);
+    padding: 6px 0;
+}
+
+@media (max-width: 992px) {
+    .artificial-ingenious .room-info-section .room-headline,
+    .artificial-ingenious .room-info-section .room-subline,
+    .artificial-ingenious p.offering-lead,
+    .artificial-ingenious .includes-list {
+        text-align: center;
+    }
+}
+
 /* Page Components */
 .artificial-ingenious .return-to-maison {
     position: fixed;
