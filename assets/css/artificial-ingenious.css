@@ -131,6 +131,7 @@ body.detail-page.artificial-ingenious {
 .artificial-ingenious h1,
 .artificial-ingenious h2,
 .artificial-ingenious .offering-title,
+.artificial-ingenious .includes-title,
 .artificial-ingenious .offering-price,
 .artificial-ingenious .step-content h3,
 .artificial-ingenious .use-case-title,
@@ -245,17 +246,21 @@ body.detail-page.artificial-ingenious {
     font-family: var(--ai-futuristic-font);
     font-size: 1.8rem;
     text-align: center;
-    margin-bottom: 1rem;
+    margin: 0 0 1rem;
 }
 .artificial-ingenious .includes-list {
     list-style: none;
     padding: 0;
     margin: 0;
+    text-align: center;
 }
 .artificial-ingenious .includes-list li {
     font-family: var(--ai-mono-font);
     color: var(--ai-text-secondary);
     padding: 6px 0;
+}
+.artificial-ingenious .includes-list li:last-child {
+    padding-bottom: 0;
 }
 
 @media (max-width: 992px) {
