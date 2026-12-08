@@ -30,3 +30,4 @@ dist-ssr
 
 # Brag launch-video output
 brag-output*/
+.env*.local
