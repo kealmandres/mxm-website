@@ -221,6 +221,7 @@ export function convert(blocks) {
         if (b.type === 'paragraph' && !text && !b.has_children) continue;
 
         if (answer === null) {
+            if (b.type === 'paragraph' && /^Source:/.test(text)) continue; // Virgo's note on where the topic came from, not article text
             if (b.type === 'paragraph' && /^Proposed URL:/.test(text)) { proposedUrl = text.replace(/^Proposed URL:\s*/, '').trim(); continue; }
             if (b.type === 'code' && /^---/.test(text) && !front) { front = parseFrontMatter(text); continue; }
             if (b.type === 'paragraph' && !b.has_children) { answer = { html: rich(v.rich_text), text }; continue; }
@@ -351,7 +352,7 @@ function card(a) {
         `          <a href="${a.path}" class="explore-btn" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px 24px; width: 100%; box-sizing: border-box; margin: 0; padding: 16px; border-radius: 16px; text-transform: none; letter-spacing: normal; text-align: left">`,
         `            <img src="${a.hero?.src ?? ROOM_IMAGE}" alt="" width="1600" height="900" loading="lazy" style="flex: 1 1 200px; max-width: 260px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin: 0 auto" />`,
         '            <div style="flex: 999 1 260px; min-width: 0">',
-        `              <h3 style="margin: 0 0 0.4rem; font-size: 1.35rem; font-weight: normal; text-align: left">${esc(a.title)}</h3>`,
+        `              <h3 style="margin: 0 0 0.4rem; font-size: 1.9rem; line-height: 1.15; font-weight: normal; text-align: left">${esc(a.title)}</h3>`,
         `              <p style="${p}; margin-bottom: 0.4rem; font-size: 0.85rem; opacity: 0.8"><time datetime="${a.datePublished}">${longDate(a.datePublished)}</time></p>`,
         `              <p style="${p}">${a.description}</p>`,
         '            </div>',

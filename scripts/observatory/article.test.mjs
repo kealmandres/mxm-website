@@ -14,6 +14,7 @@ const block = (type, rich) => ({ id: `${type}-${Math.random()}`, type, has_child
 const ANSWER = 'Agentic AI is AI that runs the process instead of just answering the question. It costs $150 to start, and it is given a role, the context it needs and a connection to tools and people.';
 
 const blocks = [
+    block('paragraph', [text('Source: Observatory: Exploding Topics')]),
     block('paragraph', [text('Proposed URL: https://www.themxm.ai/future-observatory/blog/what-is-a-test')]),
     block('code', [text('---\nauthor: Marissa Kos\nhero_image: "A marble hall"\n---')]),
     block('paragraph', [text(ANSWER)]),
@@ -28,6 +29,7 @@ const blocks = [
 // ---------- convert ----------
 const c = convert(blocks);
 assert.deepEqual(c.unhandled, []);
+assert.equal(c.answer.text, ANSWER, "Virgo's Source line is not taken as the direct answer");
 assert.match(c.body, /<a href="https:\/\/www\.themxm\.ai\/artificial-ingenious" class="room-description-link"/);
 assert.match(c.body, /<li>One &lt;b&gt;point&lt;\/b&gt;<\/li>/, 'text is escaped');
 const bad = convert([
@@ -138,6 +140,9 @@ const sm = await get({ view: 'sitemap' });
 assert.match(sm.headers['content-type'], /xml/);
 assert.match(sm.body, new RegExp(`<loc>${URL_}</loc>\\n    <lastmod>2026-12-01</lastmod>`));
 assert.match(sm.body, /<loc>https:\/\/www\.themxm\.ai\/future-observatory\/blog\/<\/loc>/);
+
+const st = await get({ view: 'status' });
+assert.match(st.body, /left off the site \(\d+\), and why:\n- "A broken one\?"/, 'the status page names a left-out draft and the reason');
 
 const llms = await get({ view: 'llms' });
 assert.match(llms.body, /^# The MaCHiNE MaiSON/);
