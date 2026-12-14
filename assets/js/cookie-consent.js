@@ -30,7 +30,7 @@ class CookieConsent {
                 <div class="cookie-consent-content">
                     <div class="cookie-consent-text">
                         <h4>We use cookies</h4>
-                        <p>We use cookies to enhance your browsing experience, analyze site traffic, and personalize content. By clicking "Accept All", you consent to our use of cookies. <a href="/privacy-policy" target="_blank">Learn more</a></p>
+                        <p>We use cookies to enhance your browsing experience, analyse site traffic, and personalise content. By clicking "Accept All", you consent to our use of cookies. <a href="/privacy-policy" target="_blank">Learn&nbsp;more</a></p>
                     </div>
                     <div class="cookie-consent-actions">
                         <button class="cookie-btn secondary" onclick="cookieConsent.managePreferences()">Manage</button>

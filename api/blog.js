@@ -11,6 +11,7 @@
 //   /future-observatory/blog/<slug>/            view=article  one article
 //   /future-observatory/blog/<slug>/hero        view=hero     redirect to the article's current hero image
 //   /future-observatory/blog/sitemap.xml        view=sitemap
+//   /future-observatory/blog/status             view=status   which approved drafts are left off the site, and why
 //   /llms.txt, /llms-full.txt                   view=llms, view=llms-full
 //
 // Environment: NOTION_TOKEN, a Notion integration with read access to the review queue.
@@ -68,6 +69,15 @@ export default async function handler(req, res) {
         if (view === 'sitemap') return send('application/xml; charset=utf-8', renderSitemap(articles));
         if (view === 'llms') return send('text/plain; charset=utf-8', renderLlms(articles, template('llms.txt')));
         if (view === 'llms-full') return send('text/plain; charset=utf-8', renderLlmsFull(articles, template('llms-full.txt')));
+        if (view === 'status') {
+            res.setHeader('X-Robots-Tag', 'noindex');
+            return send('text/plain; charset=utf-8', [
+                `Answer Almanac: ${articles.length} approved articles are on the site.`,
+                '',
+                skipped.length ? `Approved but left off the site (${skipped.length}), and why:` : 'No approved article is left off the site.',
+                ...skipped.map(s => `- ${s}`),
+            ].join('\n') + '\n');
+        }
         return notFound(res);
     } catch (e) {
         console.error('blog:', e);

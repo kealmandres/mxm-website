@@ -92,6 +92,7 @@
     { "source": "/future-observatory/blog", "destination": "/api/blog?view=list" },
     { "source": "/future-observatory/blog/", "destination": "/api/blog?view=list" },
     { "source": "/future-observatory/blog/sitemap.xml", "destination": "/api/blog?view=sitemap" },
+    { "source": "/future-observatory/blog/status", "destination": "/api/blog?view=status" },
     { "source": "/future-observatory/blog/:slug/hero", "destination": "/api/blog?view=hero&slug=:slug" },
     { "source": "/future-observatory/blog/:slug", "destination": "/api/blog?view=article&slug=:slug" },
     { "source": "/future-observatory/blog/:slug/", "destination": "/api/blog?view=article&slug=:slug" },
