@@ -28,6 +28,9 @@ const blocks = [
 // ---------- convert ----------
 const c = convert(blocks);
 assert.deepEqual(c.unhandled, []);
+const sourced = convert([block('paragraph', [text('Source: Observatory: Exploding Topics')]), ...blocks]);
+assert.deepEqual(sourced.unhandled, [], 'a leading Source: line is skipped');
+assert.equal(sourced.answer.text, c.answer.text, 'Source: line is not the direct answer');
 assert.match(c.body, /<a href="https:\/\/www\.themxm\.ai\/artificial-ingenious" class="room-description-link"/);
 assert.match(c.body, /<li>One &lt;b&gt;point&lt;\/b&gt;<\/li>/, 'text is escaped');
 const bad = convert([

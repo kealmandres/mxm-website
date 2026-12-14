@@ -222,6 +222,8 @@ export function convert(blocks) {
 
         if (answer === null) {
             if (b.type === 'paragraph' && /^Proposed URL:/.test(text)) { proposedUrl = text.replace(/^Proposed URL:\s*/, '').trim(); continue; }
+            // Virgo's note of where the topic came from (e.g. "Source: Observatory: Exploding Topics"), not article text
+            if (b.type === 'paragraph' && /^Source:/.test(text)) continue;
             if (b.type === 'code' && /^---/.test(text) && !front) { front = parseFrontMatter(text); continue; }
             if (b.type === 'paragraph' && !b.has_children) { answer = { html: rich(v.rich_text), text }; continue; }
             unhandled.push(`${where(b)} before the direct answer paragraph`);
